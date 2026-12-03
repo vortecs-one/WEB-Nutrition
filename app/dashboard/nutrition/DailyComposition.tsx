@@ -326,15 +326,17 @@ function CompositionDonut({
                 <text x={cx} y={cy} textAnchor="middle">
                   <tspan
                     x={cx}
-                    y={cy - (compact ? 2 : 4)}
-                    className={`fill-foreground font-bold ${compact ? "text-base" : "text-xl sm:text-2xl"}`}
+                    // With nothing to caption, the figure takes the middle.
+                    y={topLabel ? cy - (compact ? 2 : 4) : cy}
+                    dominantBaseline={topLabel ? undefined : "central"}
+                    className={`fill-foreground font-bold ${compact ? "text-base @min-[230px]:text-lg @min-[320px]:text-xl" : "text-xl sm:text-2xl"}`}
                   >
                     {topPct}%
                   </tspan>
                   <tspan
                     x={cx}
                     y={cy + (compact ? 10 : 13)}
-                    className={`fill-muted-foreground ${compact ? "text-[8px]" : "text-[9px] sm:text-[11px]"}`}
+                    className={`fill-muted-foreground ${compact ? "text-[9px] @min-[320px]:text-[11px]" : "text-[9px] sm:text-[11px]"}`}
                   >
                     {topLabel}
                   </tspan>
@@ -359,6 +361,9 @@ export function CompositionSummary({ dateKey }: { dateKey: string }) {
   );
 
   return (
+    // The donut grows with the card's own width, not the screen's: beside the
+    // gauge on mid-size screens the card is narrower than on a phone.
+    <div className="@container">
     <div className="flex items-center gap-3 sm:gap-4">
       <ul className="flex min-w-0 flex-1 flex-col gap-1 sm:gap-1.5">
         {data.map((d) => (
@@ -373,7 +378,8 @@ export function CompositionSummary({ dateKey }: { dateKey: string }) {
         ))}
       </ul>
 
-      <CompositionDonut data={data} total={total} t={t} compact className="h-20 w-20 sm:h-32 sm:w-32" />
+      <CompositionDonut data={data} total={total} t={t} compact className="size-20 @min-[230px]:size-24 @min-[290px]:size-28 @min-[320px]:size-36 @min-[360px]:size-40" />
+    </div>
     </div>
   );
 }
@@ -528,10 +534,10 @@ export default function DailyCompositionCard({
           <ChevronRight className="h-4 w-4 shrink-0 text-sidebar-foreground/60" aria-hidden="true" />
         </div>
         <div className="flex min-w-0 items-center gap-2 sm:flex-col sm:items-stretch">
-          <PulseShortcut />
           <div className="min-w-0 flex-1">
             <CompositionSummary dateKey={dateKey} />
           </div>
+          <PulseShortcut />
         </div>
       </div>
 

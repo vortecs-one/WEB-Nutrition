@@ -8,7 +8,7 @@
 // actions.ts's importCareLinkReadings, which stores what this parser
 // returns, and fetchFromCareLinkImport, which reads it back).
 //
-// Runs in the browser (app/dashboard/pump/CareLinkImport.tsx), not on the
+// Meant to run in the browser (its upload UI was removed from the pump popup), not on the
 // server: CareLink timestamps are local time with no timezone marker, and
 // the browser's timezone is the household's while the server's is UTC. A full export can
 // also be several MB — over the server-action body limit — while the

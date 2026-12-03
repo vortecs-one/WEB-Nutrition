@@ -3,7 +3,7 @@
 // Insulin pump popup (MiniMed 780G + Guardian 3 via CareLink), opened from
 // the Pump button on the glucose card. It shows the live device status the
 // CareLink connection reports (pump and sensor levels), time in range for the
-// period picked here, and the CSV import as a backfill.
+// period picked here.
 
 import { useState } from "react";
 import {
@@ -30,7 +30,6 @@ import {
 } from "@/lib/glucose/types";
 import GlucoseRangeSelector from "../glucose/GlucoseRangeSelector";
 import GlucoseRoleBadge from "../glucose/GlucoseRoleBadge";
-import CareLinkImport from "./CareLinkImport";
 import DeviceGauge, { toneForPercent } from "./DeviceGauge";
 import TimeInRange from "./TimeInRange";
 import PumpManualViewer from "./PumpManualViewer";
@@ -67,7 +66,7 @@ export default function PumpModal({
   rangeHours: number;
   rangeLabels: Record<number, string>;
   onRangeChange: (hours: number) => void;
-  /** Called with the saved settings after an import, delete or sensor switch. */
+  /** Called with the saved settings after a sensor switch. */
   onSettingsChange: (settings: GlucoseSettings) => void;
 }) {
   const { dict, locale } = useI18n();
@@ -88,8 +87,8 @@ export default function PumpModal({
   const [switching, setSwitching] = useState(false);
   const [switchError, setSwitchError] = useState(false);
 
-  // Importing doesn't change the active sensor, so offer the switch once
-  // there's imported data and another sensor is the one in use.
+  // Imported CareLink readings don't change the active sensor, so offer the
+  // switch when such data exists and another sensor is the one in use.
   const otherSensor =
     settings.source === "librelinkup"
       ? t.sourceLibre
@@ -413,11 +412,6 @@ export default function PumpModal({
               averageLabel={t.pump.average}
             />
           </div>
-        </section>
-
-        {/* CSV backfill */}
-        <section className={panel}>
-          <CareLinkImport settings={settings} isOwner={isOwner} onSaved={onSettingsChange} />
         </section>
         </div>
         )}
